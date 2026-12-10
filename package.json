@@ -1,7 +1,7 @@
 {
-  "name": "pinkbra-spa",
+  "name": "riya-vip-spa",
   "version": "1.0.0",
-  "description": "Pinkbra SPA - Full body spa & massage website (Node.js / Express)",
+  "description": "Riya VIP SPA - Full body spa & massage website (Node.js / Express)",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

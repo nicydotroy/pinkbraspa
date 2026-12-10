@@ -6,8 +6,8 @@
       <p>We have received your <%= type === 'booking' ? 'booking request' : 'message' %>. Our team will contact you on <strong><%= data.phone %></strong> shortly.</p>
       <%
         const msg = type === 'booking'
-          ? `Hi Pinkbra SPA! Booking request: ${data.service || ''} on ${data.date || ''} at ${data.time || ''} for ${data.guests || 1} guest(s). Name: ${data.name}`
-          : `Hi Pinkbra SPA! My name is ${data.name}. ${data.message || ''}`;
+          ? `Hi Riya VIP SPA! Booking request: ${data.service || ''} on ${data.date || ''} at ${data.time || ''} for ${data.guests || 1} guest(s). Name: ${data.name}`
+          : `Hi Riya VIP SPA! My name is ${data.name}. ${data.message || ''}`;
       %>
       <p>Want an instant confirmation?</p>
       <a href="<%= waLink(msg) %>" target="_blank" rel="noopener" class="btn btn--wa">Confirm on WhatsApp</a>

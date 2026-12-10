@@ -1,10 +1,10 @@
 // ------------------------------------------------------------------
-//  Pinkbra SPA — central site settings.
+//  Riya VIP SPA — central site settings.
 //  Change phone, WhatsApp, address, hours etc. here ONLY; every page
 //  reads from this file.
 // ------------------------------------------------------------------
 module.exports = {
-  name: 'Pinkbra SPA',
+  name: 'Riya VIP SPA',
   tagline: 'Full Body Spa in Andheri East, Mumbai',
   domain: 'https://www.pinkbraspa.com',
 
@@ -12,7 +12,7 @@ module.exports = {
   phone: '+91 90000 00000',
   phoneLink: '+919000000000',
   whatsapp: '919000000000',
-  whatsappText: 'Hi Pinkbra SPA! I would like to book a massage session.',
+  whatsappText: 'Hi Riya VIP SPA! I would like to book a massage session.',
   email: 'info@pinkbraspa.com',
 
   address: 'Near Marol Metro Station, Andheri East, Mumbai, Maharashtra',

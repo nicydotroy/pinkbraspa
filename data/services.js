@@ -92,7 +92,7 @@ const services = [
 
 // Fill sensible defaults for services without full copy
 services.forEach((s) => {
-  s.intro = s.intro || `${s.name} at ${'Pinkbra SPA'} is delivered by trained, certified therapists in a clean, calm and private setting. ${s.short}`;
+  s.intro = s.intro || `${s.name} at Riya VIP SPA is delivered by trained, certified therapists in a clean, calm and private setting. ${s.short}`;
   s.what = s.what || `${s.name} is one of our most loved treatments. Pressure and pace are always adjusted to your comfort, and you can tell your therapist at any time if you want it lighter or firmer.`;
   s.benefits = s.benefits || ['Relieves stress and fatigue', 'Relaxes tight muscles', 'Improves circulation', 'Promotes better sleep', 'Lifts mood and energy', 'Leaves you refreshed'];
   s.whoBenefits = s.whoBenefits || common.whoBenefits;
