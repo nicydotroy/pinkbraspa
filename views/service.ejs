@@ -1,0 +1,51 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: service.name + ' Spa in Andheri | Relaxing Massage Near You', sub: service.short, crumbs: [{ label: 'Services', href: '/services/' }, { label: service.name }] }) %>
+
+<section class="service-strip">
+  <div class="container">
+    <% menuServices.forEach(s => { %>
+      <a href="/services/<%= s.slug %>/" class="<%= s.slug === service.slug ? 'active' : '' %>"><%= s.name %></a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--wide">
+    <div class="prose">
+      <h2><%= service.name %> in Andheri East</h2>
+      <p><%= service.intro %></p>
+      <p>Visit <%= site.name %> near Marol Metro, or explore our <a href="/services/deep-tissue-massage/">deep tissue massage</a> and <a href="/services/thai-massage/">Thai massage</a> if you are looking for something more intense.</p>
+
+      <h2>What is <%= service.name %>?</h2>
+      <p><%= service.what %></p>
+      <h3>Benefits</h3>
+      <ol><% service.benefits.forEach(b => { %><li><%= b %></li><% }) %></ol>
+
+      <h2>Who Can Benefit?</h2>
+      <ol><% service.whoBenefits.forEach(b => { %><li><%= b %></li><% }) %></ol>
+
+      <h2>Types of Massage Therapy We Offer Near Andheri</h2>
+      <ul class="cols">
+        <% others.forEach(s => { %><li><a href="/services/<%= s.slug %>/"><%= s.name %></a></li><% }) %>
+      </ul>
+
+      <h2>Conclusion</h2>
+      <p>If you are searching for <%= service.name.toLowerCase() %> near Andheri East, <%= site.name %> offers trained therapists, a hygienic setting and honest prices. Call or WhatsApp us to reserve your slot today.</p>
+    </div>
+    <aside class="sidebar">
+      <div class="panel panel--pink sticky">
+        <div class="card__media card__media--ph card__media--big"><%- include('partials/icon', { name: service.icon }) %></div>
+        <h3><%= service.name %></h3>
+        <p class="price"><%= inr(service.price) %> <small>/ <%= service.duration %></small></p>
+        <a href="/booking/?service=<%= service.slug %>" class="btn btn--light btn--block">Book Now</a>
+        <a href="tel:<%= site.phoneLink %>" class="btn btn--outline-light btn--block">📞 <%= site.phone %></a>
+        <a href="<%= waLink('Hi Pinkbra SPA! I want to book ' + service.name + '.') %>" target="_blank" rel="noopener" class="btn btn--wa btn--block">WhatsApp</a>
+        <p class="small">🕙 <%= site.hours %></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/faq', { items: serviceFaqs, faqTitle: service.name + ' – FAQs' }) %>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

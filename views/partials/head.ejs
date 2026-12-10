@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %></title>
+  <meta name="description" content="<%= description %>">
+  <link rel="canonical" href="<%= canonical %>">
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#e83e8c">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+  <%- JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'DaySpa', name: site.name, url: site.domain,
+    telephone: site.phone, address: { '@type': 'PostalAddress', streetAddress: site.address, addressLocality: 'Mumbai', addressRegion: 'MH', addressCountry: 'IN' },
+    openingHours: 'Mo-Su 10:00-22:00', priceRange: '₹₹'
+  }) %>
+  </script>
+</head>
+<body>
+<%- include('header') %>
+<main>

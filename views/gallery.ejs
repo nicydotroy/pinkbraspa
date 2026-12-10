@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'Gallery', sub: 'A peek inside ' + site.name + '.', crumbs: [{ label: 'Gallery' }] }) %>
+
+<section class="section">
+  <div class="container">
+    <%
+      // Put photos in /public/images/gallery/ and list them here, e.g. ['reception.jpg', 'room-1.jpg']
+      const photos = [];
+      const placeholders = ['Reception', 'Massage Room', 'Couple Room', 'Hot Stones', 'Aroma Oils', 'Relaxation Area', 'Foot Spa', 'Towels & Linen'];
+    %>
+    <div class="gallery">
+      <% if (photos.length) { photos.forEach(p => { %>
+        <a href="/images/gallery/<%= p %>" target="_blank"><img src="/images/gallery/<%= p %>" alt="<%= site.name %>" loading="lazy"></a>
+      <% }) } else { placeholders.forEach((p, i) => { %>
+        <div class="gallery__ph" style="--h: <%= 320 + (i * 37) % 40 %>"><%- include('partials/icon', { name: ['lotus','stone','heart','stone','drop','leaf','foot','leaf'][i] }) %><span><%= p %></span></div>
+      <% }) } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

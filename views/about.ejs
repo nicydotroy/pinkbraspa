@@ -1,0 +1,38 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'About ' + site.name, sub: 'Your calm space in the heart of Andheri East.', crumbs: [{ label: 'About Us' }] }) %>
+
+<section class="section">
+  <div class="container split">
+    <div class="prose">
+      <h2>Our Story</h2>
+      <p><%= site.name %> was created with one simple idea: everyone in a busy city deserves an affordable, clean and genuinely relaxing place to unwind. From day one we have focused on trained therapists, spotless rooms and honest pricing.</p>
+      <p>Today we welcome guests from across Andheri, Marol, Chakala, Sakinaka, Powai and beyond – professionals, travellers, athletes and couples – all looking for an hour of real rest.</p>
+      <h3>Our Promise</h3>
+      <ul class="ticks">
+        <li>Hygiene first – rooms sanitised between every guest</li>
+        <li>Professional, respectful and trained therapists</li>
+        <li>Premium oils and fresh linen</li>
+        <li>No hidden charges</li>
+      </ul>
+    </div>
+    <div class="grid grid--2">
+      <% site.stats.forEach(s => { %>
+        <div class="stat stat--card"><span class="stat__num" data-count="<%= s.value %>" data-suffix="<%= s.suffix %>">0</span><span><%= s.label %></span></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Reviews</span><h2>What Our Clients Say</h2></div>
+    <div class="grid grid--3">
+      <% testimonials.forEach(t => { %>
+        <blockquote class="review"><p class="rating">★★★★★</p><p>“<%= t.text %>”</p><cite>— <%= t.name %></cite></blockquote>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

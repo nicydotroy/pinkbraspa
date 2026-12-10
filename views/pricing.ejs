@@ -1,0 +1,33 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'Spa & Massage Pricing', sub: 'Honest prices. No hidden charges.', crumbs: [{ label: 'Pricing' }] }) %>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="price-table">
+      <div class="price-table__head"><span>Therapy</span><span>Duration</span><span>Price</span><span></span></div>
+      <% all.slice().sort((a, b) => a.price - b.price).forEach(s => { %>
+        <div class="price-table__row">
+          <a href="/services/<%= s.slug %>/"><%= s.name %></a>
+          <span><%= s.duration %></span>
+          <strong><%= inr(s.price) %></strong>
+          <a href="/booking/?service=<%= s.slug %>" class="btn btn--primary btn--sm">Book</a>
+        </div>
+      <% }) %>
+    </div>
+    <p class="small center mt">Prices are inclusive of taxes. Couple prices are for two guests. Check our <a href="/spa-offers/">offers</a> for current discounts.</p>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Packages</span><h2>Save More with Packages</h2></div>
+    <div class="grid grid--3">
+      <div class="plan"><h3>Relax</h3><p class="price">₹5,500</p><p>4 × Full Body Massage (45 min)</p><a href="/booking/" class="btn btn--outline">Choose</a></div>
+      <div class="plan plan--hot"><span class="tag">Popular</span><h3>Rejuvenate</h3><p class="price">₹9,000</p><p>4 × Aroma or Deep Tissue (60 min)</p><a href="/booking/" class="btn btn--light">Choose</a></div>
+      <div class="plan"><h3>Together</h3><p class="price">₹14,000</p><p>4 × Couple Massage (60 min)</p><a href="/booking/" class="btn btn--outline">Choose</a></div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

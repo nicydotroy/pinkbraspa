@@ -1,0 +1,40 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'Book Your Spa Appointment', sub: 'Reserve your slot in under a minute.', crumbs: [{ label: 'Booking' }] }) %>
+
+<section class="section">
+  <div class="container split">
+    <form class="form panel" method="post" action="/booking/">
+      <h2>Booking Form</h2>
+      <label>Full Name<input name="name" required maxlength="100"></label>
+      <label>Phone<input name="phone" type="tel" required maxlength="20"></label>
+      <label>Therapy
+        <select name="service">
+          <% all.forEach(s => { %><option value="<%= s.name %>" <%= selected === s.slug ? 'selected' : '' %>><%= s.name %> – <%= inr(s.price) %> (<%= s.duration %>)</option><% }) %>
+        </select>
+      </label>
+      <div class="form__row">
+        <label>Date<input name="date" type="date" required></label>
+        <label>Time<input name="time" type="time" min="10:00" max="21:00" required></label>
+      </div>
+      <label>Guests
+        <select name="guests"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </label>
+      <label>Notes<textarea name="notes" rows="3" maxlength="1000" placeholder="Any preferences or health conditions?"></textarea></label>
+      <button class="btn btn--primary btn--block">Request Booking</button>
+      <p class="small">We will confirm your booking on call or WhatsApp.</p>
+    </form>
+    <div>
+      <h2>Prefer to talk?</h2>
+      <p>Call or WhatsApp us and we will confirm your slot instantly.</p>
+      <div class="hero__btns">
+        <a href="tel:<%= site.phoneLink %>" class="btn btn--primary">📞 <%= site.phone %></a>
+        <a href="<%= waLink() %>" target="_blank" rel="noopener" class="btn btn--wa">WhatsApp</a>
+      </div>
+      <ol class="steps steps--compact mt">
+        <% steps.forEach((s, i) => { %><li><span class="steps__n"><%= i + 1 %></span><div><h3><%= s.title %></h3><p><%= s.text %></p></div></li><% }) %>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

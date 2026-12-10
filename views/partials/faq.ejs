@@ -1,0 +1,19 @@
+<section class="section section--soft">
+  <div class="container narrow">
+    <div class="section__head">
+      <span class="eyebrow">FAQ</span>
+      <h2><%= typeof faqTitle !== 'undefined' ? faqTitle : 'Frequently Asked Questions' %></h2>
+    </div>
+    <div class="faq">
+      <% items.forEach((f, i) => { %>
+        <details <%= i === 0 ? 'open' : '' %>>
+          <summary><%= f.q %></summary>
+          <p><%= f.a %></p>
+        </details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+<%- JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }) %>
+</script>

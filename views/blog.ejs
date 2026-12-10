@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'Blog', sub: 'Spa, massage and wellness tips.', crumbs: [{ label: 'Blog' }] }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      <% posts.forEach(p => { %>
+        <article class="card post-card">
+          <a href="/<%= p.slug %>/" class="card__media card__media--ph"><%- include('partials/icon', { name: 'lotus' }) %></a>
+          <div class="card__body">
+            <time><%= new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %></time>
+            <h3><a href="/<%= p.slug %>/"><%= p.title %></a></h3>
+            <p><%= p.excerpt %></p>
+            <a href="/<%= p.slug %>/" class="link">Read More →</a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

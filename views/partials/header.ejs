@@ -1,0 +1,35 @@
+<div class="topbar">
+  <div class="container topbar__inner">
+    <span><%= site.tagline %></span>
+    <span class="topbar__right">
+      <a href="/spa-offers/">Offers</a>
+      <a href="/location/">Location</a>
+      <a href="/booking/">Booking</a>
+      <a href="tel:<%= site.phoneLink %>">📞 <%= site.phone %></a>
+    </span>
+  </div>
+</div>
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="/" class="logo"><img src="/images/logo.svg" alt="<%= site.name %>" width="200" height="50"></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <ul>
+        <li><a href="/" class="<%= path === '/' ? 'active' : '' %>">Home</a></li>
+        <li class="has-sub">
+          <a href="/services/" class="<%= path.startsWith('/services') ? 'active' : '' %>">Services <span class="caret">▾</span></a>
+          <ul class="sub">
+            <% menuServices.forEach(s => { %>
+              <li><a href="/services/<%= s.slug %>/"><%= s.name %></a></li>
+            <% }) %>
+          </ul>
+        </li>
+        <li><a href="/pricing/" class="<%= path === '/pricing/' ? 'active' : '' %>">Pricing</a></li>
+        <li><a href="/spa-offers/" class="<%= path === '/spa-offers/' ? 'active' : '' %>">Offers</a></li>
+        <li><a href="/location/" class="<%= path.startsWith('/location') ? 'active' : '' %>">Location</a></li>
+        <li><a href="/contact-us/" class="<%= path === '/contact-us/' ? 'active' : '' %>">Contact Us</a></li>
+      </ul>
+      <a href="/booking/" class="btn btn--primary nav__cta">Book Now</a>
+    </nav>
+  </div>
+</header>

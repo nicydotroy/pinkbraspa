@@ -1,0 +1,25 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'Spa Offers & Deals', sub: 'Limited time offers on massage and spa therapies.', crumbs: [{ label: 'Offers' }] }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid--3">
+      <div class="plan plan--hot"><span class="tag">Hot Deal</span><h3>20% Off</h3><p>On all couple massages, Monday to Thursday.</p><a href="/booking/?service=couple-massage-in-mumbai" class="btn btn--light">Grab Offer</a></div>
+      <div class="plan"><span class="tag">New Guests</span><h3>15% Off</h3><p>Your first visit to <%= site.name %> – any therapy.</p><a href="/booking/" class="btn btn--outline">Grab Offer</a></div>
+      <div class="plan"><span class="tag">Happy Hours</span><h3>₹200 Off</h3><p>Sessions booked between 10 AM and 1 PM.</p><a href="/booking/" class="btn btn--outline">Grab Offer</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><h2>Every Visit Includes</h2></div>
+    <div class="grid grid--4">
+      <% offers.forEach(o => { %><div class="offer"><h3><%= o.title %></h3><p><%= o.text %></p></div><% }) %>
+    </div>
+    <p class="small center mt">Offers cannot be combined. Valid on prior booking only. Terms may change without notice.</p>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

@@ -1,0 +1,22 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: post.title, sub: new Date(post.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }), crumbs: [{ label: 'Blog', href: '/blog/' }, { label: post.title }] }) %>
+
+<section class="section">
+  <div class="container split split--wide">
+    <article class="prose">
+      <% post.body.forEach(p => { %><p><%= p %></p><% }) %>
+      <p><a href="/booking/" class="btn btn--primary">Book Your Session</a></p>
+    </article>
+    <aside class="sidebar">
+      <div class="panel">
+        <h3>Recent Posts</h3>
+        <ul class="plain">
+          <% posts.filter(p => p.slug !== post.slug).forEach(p => { %><li><a href="/<%= p.slug %>/"><%= p.title %></a></li><% }) %>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

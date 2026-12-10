@@ -1,0 +1,47 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'Best Spa ' + loc.name.replace(' Spa', '') + ', Mumbai', sub: 'Full body massage near ' + loc.area + ' – ' + loc.distance + '.', crumbs: [{ label: 'Location', href: '/location/' }, { label: loc.name }] }) %>
+
+<section class="section">
+  <div class="container split split--wide">
+    <div class="prose">
+      <h2>Looking for a spa near <%= loc.area %>?</h2>
+      <p><%= site.name %> is a clean, professional full body spa in Andheri East, just a short trip from <%= loc.area %>. Guests from <%= loc.landmarks.join(', ') %> and nearby neighbourhoods visit us for relaxing massages after work, on weekends and before flights.</p>
+      <h3>Why guests from <%= loc.area %> choose us</h3>
+      <ul class="ticks">
+        <li><%= loc.distance %></li>
+        <li>Trained, experienced therapists</li>
+        <li>Private, hygienic rooms</li>
+        <li>Open 7 days, <%= site.hours.split(', ')[1] %></li>
+        <li>Transparent pricing from <%= inr(site.startingPrice) %></li>
+      </ul>
+      <h3>How to reach us</h3>
+      <p><%= site.address %>. <%= site.landmark %>.</p>
+      <div class="map"><iframe src="<%= site.mapEmbed %>" loading="lazy" title="Map"></iframe></div>
+    </div>
+    <aside class="sidebar">
+      <div class="panel panel--pink sticky">
+        <h3><%= loc.name %></h3>
+        <p>Call us to book your schedule</p>
+        <a href="tel:<%= site.phoneLink %>" class="btn btn--light btn--block">📞 <%= site.phone %></a>
+        <a href="<%= waLink('Hi Pinkbra SPA! I am near ' + loc.area + ' and want to book a massage.') %>" target="_blank" rel="noopener" class="btn btn--wa btn--block">WhatsApp</a>
+        <a href="/booking/" class="btn btn--outline-light btn--block">Book Online</a>
+        <h4>Other locations</h4>
+        <ul class="plain">
+          <% locations.filter(l => l.slug !== loc.slug).forEach(l => { %><li><a href="/location/<%= l.slug %>/"><%= l.name %></a></li><% }) %>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><h2>Massage Services Near <%= loc.area %></h2></div>
+    <div class="grid grid--4">
+      <% grid.slice(0, 8).forEach(s => { %><%- include('partials/service-card', { s }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/faq', { items: faqs.slice(0, 6) }) %>
+<%- include('partials/footer') %>

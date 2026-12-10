@@ -1,0 +1,57 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'Convenient Locations from Andheri, Marol, Chakala, JB Nagar, Sakinaka, Ghatkopar & Powai', sub: 'Body spa in Mumbai – get 15% to 20% off on your first visit.', crumbs: [{ label: 'Location' }] }) %>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Body Spa in Mumbai</span>
+      <h2>Call for Body Spa in Mumbai</h2>
+      <p><%= site.name %> sits close to Marol Naka Metro in Andheri East, making it easy to reach from across the western and central suburbs. First-time guests get <strong>15–20% off</strong>.</p>
+      <p class="big"><a href="tel:<%= site.phoneLink %>">📞 <%= site.phone %></a></p>
+      <p>We await your call. <strong>We are open for you</strong> – <%= site.hours %>.</p>
+      <a href="/booking/" class="btn btn--primary">Book An Appointment</a>
+    </div>
+    <div class="map"><iframe src="<%= site.mapEmbed %>" loading="lazy" title="Map"></iframe></div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Near You</span><h2>Our Locations</h2></div>
+    <div class="grid grid--3">
+      <% locations.forEach(l => { %>
+        <article class="card loc-card">
+          <a href="/location/<%= l.slug %>/" class="card__media card__media--ph"><%- include('partials/icon', { name: 'lotus' }) %><span class="loc-card__pin">📍 <%= l.area %></span></a>
+          <div class="card__body">
+            <h3><a href="/location/<%= l.slug %>/"><%= l.name %></a></h3>
+            <p>Call us to book your schedule · <%= l.distance %></p>
+            <p class="small">Swedish · Deep Tissue · Thai · Couple · Foot</p>
+            <div class="card__actions">
+              <a href="/booking/" class="btn btn--primary btn--sm">Book Now</a>
+              <a href="/location/<%= l.slug %>/" class="btn btn--outline btn--sm">View</a>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Services</span><h2>Explore Full Body Spa Services Near Me in Mumbai</h2></div>
+    <div class="grid grid--3">
+      <% featured.forEach(s => { %><%- include('partials/service-card', { s }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><h2>Areas We Proudly Serve</h2></div>
+    <ul class="chips chips--center"><% site.footerAreas.forEach(a => { %><li><%= a %></li><% }) %></ul>
+  </div>
+</section>
+
+<%- include('partials/faq', { items: faqs }) %>
+<%- include('partials/footer') %>

@@ -1,0 +1,14 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <% (crumbs || []).forEach(c => { %> » <% if (c.href) { %><a href="<%= c.href %>"><%= c.label %></a><% } else { %><span><%= c.label %></span><% } %><% }) %>
+    </nav>
+    <h1><%= heading %></h1>
+    <% if (typeof sub !== 'undefined' && sub) { %><p><%= sub %></p><% } %>
+    <div class="page-hero__btns">
+      <a href="tel:<%= site.phoneLink %>" class="btn btn--light">📞 <%= site.phone %></a>
+      <a href="/booking/" class="btn btn--primary">Book Now</a>
+    </div>
+  </div>
+</section>

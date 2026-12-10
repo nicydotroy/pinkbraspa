@@ -1,0 +1,42 @@
+<%- include('partials/head') %>
+<%- include('partials/page-hero', { heading: 'Our Spa & Massage Services', sub: 'Professional therapies in Andheri East, Mumbai – from ' + inr(site.startingPrice), crumbs: [{ label: 'Services' }] }) %>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Most Popular</span><h2>Our Premium Spa Services</h2></div>
+    <div class="grid grid--5">
+      <% featured.forEach(s => { %><%- include('partials/service-card', { s }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Full Menu</span><h2>All Massage Therapies</h2></div>
+    <div class="grid grid--4">
+      <% all.filter(s => !featured.includes(s)).forEach(s => { %><%- include('partials/service-card', { s }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Locations</span><h2>Areas We Serve</h2></div>
+    <ul class="chips chips--center"><% site.areasServed.forEach(a => { %><li><%= a %></li><% }) %></ul>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Reviews</span><h2>What Our Clients Say</h2></div>
+    <div class="grid grid--3">
+      <% testimonials.forEach(t => { %>
+        <blockquote class="review"><p class="rating">★★★★★</p><p>“<%= t.text %>”</p><cite>— <%= t.name %></cite></blockquote>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

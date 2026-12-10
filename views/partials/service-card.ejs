@@ -1,0 +1,17 @@
+<article class="card service-card">
+  <a href="/services/<%= s.slug %>/" class="card__media <%= s.image ? '' : 'card__media--ph' %>">
+    <% if (s.image) { %><img src="<%= s.image %>" alt="<%= s.name %>" loading="lazy"><% } else { %><%- include('icon', { name: s.icon }) %><% } %>
+  </a>
+  <div class="card__body">
+    <h3><a href="/services/<%= s.slug %>/"><%= s.name %></a></h3>
+    <p><%= s.short %></p>
+    <div class="card__meta">
+      <span>⏱ <%= s.duration %></span>
+      <strong><%= inr(s.price) %></strong>
+    </div>
+    <div class="card__actions">
+      <a href="tel:<%= site.phoneLink %>" class="btn btn--primary btn--sm">Book on Call</a>
+      <a href="/services/<%= s.slug %>/" class="btn btn--outline btn--sm">Details</a>
+    </div>
+  </div>
+</article>

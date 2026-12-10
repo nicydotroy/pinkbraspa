@@ -1,0 +1,204 @@
+<%- include('partials/head') %>
+
+<section class="hero">
+  <div class="hero__slides">
+    <div class="hero__slide is-active" style="--bg: var(--slide-1)"></div>
+    <div class="hero__slide" style="--bg: var(--slide-2)"></div>
+    <div class="hero__slide" style="--bg: var(--slide-3)"></div>
+  </div>
+  <div class="container hero__content">
+    <span class="eyebrow eyebrow--light">Welcome to <%= site.name %></span>
+    <h1>Best Full Body Spa in Andheri East, Mumbai</h1>
+    <p>Relax your body, refresh your mind. Professional massage therapies by trained therapists – minutes from Marol Metro.</p>
+    <div class="hero__btns">
+      <a href="/booking/" class="btn btn--light">Book Appointment</a>
+      <a href="<%= waLink() %>" target="_blank" rel="noopener" class="btn btn--wa">WhatsApp Us</a>
+    </div>
+    <ul class="badges">
+      <li><strong>500+</strong> Happy Clients</li>
+      <li><strong>4.8/5</strong> Google Reviews</li>
+      <li><strong>5+</strong> Years Experience</li>
+      <li><strong>Hygienic</strong> Clean &amp; Safe</li>
+      <li><strong>Trained</strong> Professional Therapists</li>
+    </ul>
+  </div>
+  <button class="hero__arrow hero__arrow--prev" aria-label="Previous slide">‹</button>
+  <button class="hero__arrow hero__arrow--next" aria-label="Next slide">›</button>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Signature Treatments</span>
+      <h2>Our Premium Spa Services</h2>
+    </div>
+    <div class="grid grid--5">
+      <% featured.forEach(s => { %><%- include('partials/service-card', { s }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">About Pinkbra SPA</span>
+      <h2>Relax your body, refresh your mind</h2>
+      <p>Life in Mumbai moves fast. <strong>Pinkbra SPA – full body spa in Andheri East</strong> – is your calm space to slow down. Our therapists combine time-tested techniques with genuine care, so every session leaves you lighter, looser and ready to take on the city again.</p>
+      <p>Whether you need a gentle Swedish massage after a long week, a deep tissue session for stubborn knots, or a romantic couple massage, we tailor each treatment to how you feel on the day.</p>
+    </div>
+    <div class="panel">
+      <h3>Relaxing Full Body Massage &amp; Spa Treatments in Andheri East</h3>
+      <p>Private rooms, fresh linen for every guest, premium oils and soft music. Easy to reach from Marol, Chakala, Sakinaka, J.B. Nagar and the airport.</p>
+      <a href="tel:<%= site.phoneLink %>" class="btn btn--primary">📞 Call <%= site.phone %></a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Menu</span>
+      <h2>Our Massage &amp; Spa Services</h2>
+      <p>Choose from 12 professional therapies, each delivered by trained hands.</p>
+    </div>
+    <div class="grid grid--4">
+      <% grid.forEach(s => { %><%- include('partials/service-card', { s }) %><% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Why Us</span>
+      <h2>Why Choose Pinkbra SPA in Andheri?</h2>
+    </div>
+    <div class="grid grid--3">
+      <div class="feature">
+        <h3>Spa Near Andheri East &amp; Nearby Areas</h3>
+        <p>Just 5 minutes from Marol Naka Metro with easy parking – convenient for guests from Andheri, Chakala, Sakinaka, Powai and the airport.</p>
+      </div>
+      <div class="feature">
+        <h3>A Comfortable Spa Experience</h3>
+        <ul class="ticks">
+          <li>Clean, sanitised private rooms</li>
+          <li>Fresh towels &amp; linen every session</li>
+          <li>Trained, courteous therapists</li>
+          <li>Premium oils and products</li>
+          <li>Transparent pricing</li>
+          <li>Open 7 days a week</li>
+          <li>Walk-ins welcome</li>
+        </ul>
+      </div>
+      <div class="feature feature--accent">
+        <h3>Loved by Our Guests</h3>
+        <p class="rating">★★★★★</p>
+        <p><strong>4.8/5</strong> rating · <strong>500+</strong> happy clients</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/cta') %>
+
+<section class="section stats">
+  <div class="container grid grid--4">
+    <% site.stats.forEach(s => { %>
+      <div class="stat"><span class="stat__num" data-count="<%= s.value %>" data-suffix="<%= s.suffix %>">0</span><span><%= s.label %></span></div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Limited Time Offer</span>
+      <h2>Special Deals on Massage</h2>
+    </div>
+    <div class="grid grid--4">
+      <% offers.forEach(o => { %>
+        <div class="offer"><h3><%= o.title %></h3><p><%= o.text %></p></div>
+      <% }) %>
+    </div>
+    <div class="center mt">
+      <a href="tel:<%= site.phoneLink %>" class="btn btn--primary">Talk to Our Team</a>
+      <a href="<%= waLink() %>" target="_blank" rel="noopener" class="btn btn--wa">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Locations</span>
+      <h2>Areas We Serve</h2>
+    </div>
+    <ul class="chips chips--center">
+      <% site.areasServed.forEach(a => { %><li><%= a %></li><% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head">
+      <span class="eyebrow">Easy Booking</span>
+      <h2>How to Book a Body Spa Session?</h2>
+    </div>
+    <ol class="steps">
+      <% steps.forEach((s, i) => { %>
+        <li><span class="steps__n"><%= i + 1 %></span><h3><%= s.title %></h3><p><%= s.text %></p></li>
+      <% }) %>
+    </ol>
+    <p class="center mt">Need help? Call us at <a href="tel:<%= site.phoneLink %>"><%= site.phone %></a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="panel panel--pink">
+      <h2>Confirm Your Slot</h2>
+      <p><strong>Andheri East</strong> · <%= site.address %></p>
+      <p><%= site.hours %></p>
+      <div class="hero__btns">
+        <a href="tel:<%= site.phoneLink %>" class="btn btn--light">📞 <%= site.phone %></a>
+        <a href="<%= waLink() %>" target="_blank" rel="noopener" class="btn btn--wa">WhatsApp Booking</a>
+      </div>
+    </div>
+    <div class="map"><iframe src="<%= site.mapEmbed %>" loading="lazy" title="Map to <%= site.name %>"></iframe></div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Reviews</span><h2>What Our Clients Say</h2></div>
+    <div class="grid grid--3">
+      <% testimonials.forEach(t => { %>
+        <blockquote class="review"><p class="rating">★★★★★</p><p>“<%= t.text %>”</p><cite>— <%= t.name %></cite></blockquote>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section__head"><span class="eyebrow">Blog</span><h2>Recent Posts</h2></div>
+    <div class="grid grid--3">
+      <% recentPosts.slice(0, 3).forEach(p => { %>
+        <article class="card post-card">
+          <div class="card__body">
+            <time><%= new Date(p.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) %></time>
+            <h3><a href="/<%= p.slug %>/"><%= p.title %></a></h3>
+            <p><%= p.excerpt %></p>
+            <a href="/<%= p.slug %>/" class="link">Read More →</a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <div class="center mt"><a href="/blog/" class="btn btn--outline">Load More</a></div>
+  </div>
+</section>
+
+<%- include('partials/faq', { items: faqs }) %>
+
+<%- include('partials/footer') %>
