@@ -3,7 +3,7 @@
 const faqs = [
   { q: 'What is a full body spa?', a: 'A full body spa is a complete relaxation treatment that usually includes a head-to-toe massage with warm oil, and can be combined with scrubs, steam or specialised therapies like Thai or deep tissue massage.' },
   { q: 'What are the benefits of a full body massage?', a: 'Regular massage relieves stress, eases muscle pain, improves circulation and sleep, boosts mood and helps your body recover from long work hours or workouts.' },
-  { q: 'How much does a full body spa cost at Pinkbra SPA?', a: 'Our full body massage starts from ₹1500. Prices vary by therapy and duration – see our Pricing page for the full list.' },
+  { q: 'How much does a full body spa cost at Riya VIP SPA?', a: 'Our full body massage starts from ₹1500. Prices vary by therapy and duration – see our Pricing page for the full list.' },
   { q: 'How long does a session last?', a: 'Most sessions are 45 to 90 minutes. Head and foot treatments can be as short as 30 minutes.' },
   { q: 'Do I need to prepare anything before my massage?', a: 'Arrive 10 minutes early, avoid a heavy meal just before your session and let your therapist know about any injuries, allergies or health conditions.' },
   { q: 'What should I wear?', a: 'We provide disposable undergarments, towels and a robe. Your therapist will always keep you properly draped for privacy and comfort.' },
@@ -35,13 +35,13 @@ const steps = [
 
 const posts = [
   {
-    slug: 'massage-spa-close-to-me-how-pinkbra-spa-becomes-your-go-to-spot',
-    title: 'Massage Spa Close to Me: Why Pinkbra SPA Becomes Your Go-To Spot',
+    slug: 'massage-spa-close-to-me-how-riya-vip-spa-becomes-your-go-to-spot',
+    title: 'Massage Spa Close to Me: Why Riya VIP SPA Becomes Your Go-To Spot',
     date: '2026-11-20',
     excerpt: 'Looking for a reliable massage spa close to you in Andheri East? Here is what makes a spa worth coming back to.',
     body: [
       'Finding a spa near you is easy – finding one you trust is not. Cleanliness, trained therapists, transparent pricing and a calm atmosphere are what turn a one-time visit into a habit.',
-      'At Pinkbra SPA we focus on exactly these things. Every room is sanitised between guests, linen is fresh for every session and our therapists are trained in multiple techniques so they can tailor each massage to you.',
+      'At Riya VIP SPA we focus on exactly these things. Every room is sanitised between guests, linen is fresh for every session and our therapists are trained in multiple techniques so they can tailor each massage to you.',
       'Being just minutes from Marol Naka Metro also means you can fit a session into a busy workday without a long commute.',
     ],
   },
@@ -53,12 +53,12 @@ const posts = [
     body: [
       'Kansya Thali (also called Kansa Vatki) massage uses a small bowl made of bronze alloy, rubbed gently on the soles of the feet with ghee or oil.',
       'It is traditionally believed to balance the body, reduce heat and calm the mind. Many guests say it helps them sleep better the same night.',
-      'Ask for it as an add-on to any foot massage at Pinkbra SPA.',
+      'Ask for it as an add-on to any foot massage at Riya VIP SPA.',
     ],
   },
   {
-    slug: 'pinkbra-spa-best-spa-and-massage-near-me',
-    title: 'Pinkbra SPA: Best Spa and Massage Near Me in Andheri',
+    slug: 'riya-vip-spa-best-spa-and-massage-near-me',
+    title: 'Riya VIP SPA: Best Spa and Massage Near Me in Andheri',
     date: '2026-10-22',
     excerpt: 'Swedish, Thai, deep tissue or hot stone? A quick guide to picking the right massage.',
     body: [
@@ -73,12 +73,12 @@ const posts = [
     excerpt: 'Good massage does not have to be expensive. Here is how to get the best value.',
     body: [
       'Look for clear, published prices, packages for regular visits and weekday offers. Avoid places that add unexpected charges at the counter.',
-      'Pinkbra SPA publishes all prices on our Pricing page and runs regular offers – check the Offers page before you book.',
+      'Riya VIP SPA publishes all prices on our Pricing page and runs regular offers – check the Offers page before you book.',
     ],
   },
   {
-    slug: 'pinkbra-spa-the-best-spa-in-mumbai',
-    title: 'Pinkbra SPA – A Relaxing Spa Experience in Mumbai',
+    slug: 'riya-vip-spa-the-best-spa-in-mumbai',
+    title: 'Riya VIP SPA – A Relaxing Spa Experience in Mumbai',
     date: '2026-09-25',
     excerpt: 'From the moment you walk in to the cup of herbal tea after – what a visit looks like.',
     body: [

@@ -1,4 +1,4 @@
-# Pinkbra SPA — Website (Node.js)
+# Riya VIP SPA — Website (Node.js)
 
 Pink-themed spa & massage website built with **Node.js + Express + EJS**.
 
